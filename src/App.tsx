@@ -1,7 +1,9 @@
 import { useEffect, type ComponentType } from 'react'
 import styles from './App.module.scss'
+import { DesktopPanel } from './components/DesktopPanel'
 import { Header } from './components/Header'
 import { TabBar } from './components/TabBar'
+import { UpdateNotice } from './components/UpdateNotice'
 import { useRoute, type Screen } from './hooks/useRoute'
 import { CrewScreen } from './screens/CrewScreen'
 import { MatchesScreen } from './screens/MatchesScreen'
@@ -26,6 +28,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = language
+    document.querySelector('link[rel="manifest"]')?.setAttribute('href', `./manifest.${language}.webmanifest`)
     document.title = `${name} · ${messages.appName}`
   }, [language, name, messages])
 
@@ -33,16 +36,24 @@ export function App() {
     window.scrollTo(0, 0)
   }, [screen, matchId])
 
-  if (match) return <Scoreboard key={match.id} match={match} />
-
   return (
-    <div className={styles.app}>
-      <Header />
-      <main className={styles.main}>
-        <h1>{name}</h1>
-        <ActiveScreen />
-      </main>
-      <TabBar activeScreen={screen} />
+    <div className={styles.layout}>
+      <DesktopPanel />
+      <div className={styles.app}>
+        {match ? (
+          <Scoreboard key={match.id} match={match} />
+        ) : (
+          <>
+            <Header />
+            <main className={styles.main}>
+              <h1>{name}</h1>
+              <ActiveScreen />
+            </main>
+            <TabBar activeScreen={screen} />
+          </>
+        )}
+        <UpdateNotice isHidden={match !== undefined} />
+      </div>
     </div>
   )
 }

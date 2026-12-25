@@ -1,6 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { usePreferences, type Theme } from '../store/preferences'
 
+const THEME_COLORS: Record<Theme, string> = { light: '#ffffff', dark: '#0b0f19' }
+
 const darkScheme = () => window.matchMedia('(prefers-color-scheme: dark)')
 
 const subscribe = (listener: () => void) => {
@@ -17,6 +19,7 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme])
   }, [theme])
 
   return { theme, toggleTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark') }

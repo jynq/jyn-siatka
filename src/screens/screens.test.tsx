@@ -136,6 +136,16 @@ describe('matches', () => {
     expect(within(screen.getByRole('region', { name: teams.team('B') })).getByText('Ewa')).toBeInTheDocument()
   })
 
+  it('loads the example and clears it', async () => {
+    await userEvent.click(button(crew.loadDemo))
+    expect(within(await screen.findByRole('table')).getAllByRole('row')).toHaveLength(4)
+    await userEvent.click(screen.getByRole('link', { name: screens.crew.name }))
+    await userEvent.click(await screen.findByRole('button', { name: crew.clear }))
+    await userEvent.click(button(crew.clearConfirm))
+    expect(screen.getByRole('heading', { name: crew.emptyTitle })).toBeInTheDocument()
+    expect(useTournament.getState().matches).toEqual([])
+  })
+
   it('starts a new tournament after confirmation', async () => {
     await openMatches()
     await userEvent.click(button(matches.restart))
