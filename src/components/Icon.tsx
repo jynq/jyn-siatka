@@ -1,7 +1,8 @@
-import type { Screen } from '../hooks/useScreen'
+import type { Screen } from '../hooks/useRoute'
 import type { Theme } from '../store/preferences'
 
-const PATHS: Record<Screen | Theme | 'close', string> = {
+const PATHS: Record<Screen | Theme | 'close' | 'back', string> = {
+  back: 'M15 5l-7 7 7 7',
   close: 'M6 6l12 12M18 6L6 18',
   crew: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.5a4 4 0 0 1 0 7M19 14.5a6 6 0 0 1 3 5.5v1',
   teams: 'M4 7h13l-3.5-3.5M20 17H7l3.5 3.5',

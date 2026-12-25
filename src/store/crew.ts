@@ -16,6 +16,7 @@ type Crew = {
   importRoster: (entries: RosterEntry[]) => { added: number; updated: number }
   draw: (teamCount: number) => void
   swapPlayers: (firstId: string, secondId: string) => void
+  addToTeam: (playerId: string, teamIndex: number) => void
 }
 
 const createId = () => Array.from(crypto.getRandomValues(new Uint32Array(3)), (value) => value.toString(36)).join('-')
@@ -43,6 +44,10 @@ export const useCrew = create<Crew>()(
       draw: (teamCount) =>
         set(({ players, teams }) => ({ teamCount, teams: drawTeams(presentPlayers(players), teamCount, teams) })),
       swapPlayers: (firstId, secondId) => set(({ teams }) => ({ teams: swapTeamMembers(teams, firstId, secondId) })),
+      addToTeam: (playerId, teamIndex) =>
+        set(({ teams }) => ({
+          teams: teams.map((team, index) => (index === teamIndex ? [...team, playerId] : team)),
+        })),
     }),
     { name: 'jyn-siatka-crew', version: 1 },
   ),

@@ -2,6 +2,7 @@ import type { Player } from './player'
 
 export const MIN_TEAMS = 2
 export const MAX_TEAMS = 6
+export const TEAM_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 const MIN_TEAM_SIZE = 2
 const ATTEMPTS = 200
 const PRECISION = 1e-9
