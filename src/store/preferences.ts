@@ -7,8 +7,10 @@ export type Theme = 'light' | 'dark'
 type Preferences = {
   language: Language
   theme: Theme | null
+  isInstallHintDismissed: boolean
   setLanguage: (language: Language) => void
   setTheme: (theme: Theme) => void
+  dismissInstallHint: () => void
 }
 
 export const usePreferences = create<Preferences>()(
@@ -16,8 +18,10 @@ export const usePreferences = create<Preferences>()(
     (set) => ({
       language: detectLanguage(navigator.languages),
       theme: null,
+      isInstallHintDismissed: false,
       setLanguage: (language) => set({ language }),
       setTheme: (theme) => set({ theme }),
+      dismissInstallHint: () => set({ isInstallHintDismissed: true }),
     }),
     { name: 'jyn-siatka-preferences', version: 1 },
   ),

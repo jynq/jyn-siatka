@@ -1,21 +1,29 @@
 import { useState } from 'react'
 import { Dialog } from '../components/Dialog'
+import { InstallHint } from '../components/InstallHint'
 import { PasteDialog } from '../components/PasteDialog'
 import { PlayerForm } from '../components/PlayerForm'
 import { formatRoster } from '../domain/roster'
 import { screenPath } from '../hooks/useRoute'
 import { presentPlayers, useCrew } from '../store/crew'
 import { useMessages } from '../store/preferences'
+import { clearEverything, loadDemo } from '../store/session'
 import controls from '../styles/controls.module.scss'
 import styles from './CrewScreen.module.scss'
 
 export function CrewScreen() {
-  const { crew } = useMessages()
+  const { crew, demoNames } = useMessages()
   const { players, addPlayer, updatePlayer, removePlayer } = useCrew()
   const [editedId, setEditedId] = useState<string | null>(null)
   const [isPasting, setIsPasting] = useState(false)
+  const [isClearing, setIsClearing] = useState(false)
   const [notice, setNotice] = useState('')
   const editedPlayer = players.find((player) => player.id === editedId)
+
+  const openDemo = () => {
+    loadDemo(demoNames)
+    window.location.hash = screenPath('matches')
+  }
 
   const copyRoster = async () => {
     try {
@@ -48,6 +56,9 @@ export function CrewScreen() {
         <section className={styles.empty}>
           <h2>{crew.emptyTitle}</h2>
           <p className={controls.hint}>{crew.emptyText}</p>
+          <button type="button" className={controls.button} onClick={openDemo}>
+            {crew.loadDemo}
+          </button>
         </section>
       ) : (
         <section className={styles.roster}>
@@ -77,9 +88,29 @@ export function CrewScreen() {
           <a href={screenPath('teams')} className={controls.primary}>
             {crew.next}
           </a>
+          <InstallHint />
+          <button type="button" className={controls.danger} onClick={() => setIsClearing(true)}>
+            {crew.clear}
+          </button>
         </section>
       )}
 
+      {isClearing && (
+        <Dialog title={crew.clear} onClose={() => setIsClearing(false)}>
+          <p>{crew.clearText}</p>
+          <button
+            type="button"
+            className={controls.danger}
+            onClick={() => {
+              clearEverything()
+              setNotice('')
+              setIsClearing(false)
+            }}
+          >
+            {crew.clearConfirm}
+          </button>
+        </Dialog>
+      )}
       {isPasting && (
         <PasteDialog
           onClose={() => setIsPasting(false)}
