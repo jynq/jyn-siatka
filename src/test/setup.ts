@@ -8,4 +8,13 @@ vi.stubGlobal('matchMedia', () => ({
   removeEventListener: () => {},
 }))
 
+vi.stubGlobal('scrollTo', () => {})
+
+HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+  this.open = true
+}
+HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+  this.open = false
+}
+
 afterEach(cleanup)

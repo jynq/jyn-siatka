@@ -1,0 +1,71 @@
+.notice {
+  color: var(--color-success);
+  font-size: 0.9375rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.empty {
+  display: grid;
+  gap: 8px;
+}
+
+.roster {
+  display: grid;
+  gap: 16px;
+}
+
+.players {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.presence {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  cursor: pointer;
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+
+  &:has(input:not(:checked)) span {
+    color: var(--color-text-muted);
+  }
+}
+
+.level {
+  flex: none;
+  width: 48px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
