@@ -13,15 +13,3 @@
   gap: 20px;
   padding: 16px 20px 32px;
 }
-
-.empty {
-  display: grid;
-  gap: 8px;
-  padding: 24px 20px;
-  border-radius: var(--radius-md);
-  background: var(--color-bg-soft);
-
-  p {
-    color: var(--color-text-muted);
-  }
-}
