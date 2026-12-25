@@ -1,4 +1,4 @@
-import { SCREENS, screenPath, type Screen } from '../hooks/useScreen'
+import { SCREENS, screenPath, type Screen } from '../hooks/useRoute'
 import { useMessages } from '../store/preferences'
 import { Icon } from './Icon'
 import styles from './TabBar.module.scss'
