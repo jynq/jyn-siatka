@@ -1,0 +1,32 @@
+.panel {
+  display: none;
+
+  @media (min-width: 900px) {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-content: center;
+    gap: 16px;
+    width: 320px;
+    height: 100dvh;
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.text {
+  color: var(--color-text-muted);
+}
+
+.code {
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+}

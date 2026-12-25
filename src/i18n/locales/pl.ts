@@ -31,6 +31,10 @@ export const pl = {
     copied: 'Lista skopiowana.',
     copyFailed: 'Nie udało się skopiować listy.',
     next: 'Dalej: drużyny',
+    loadDemo: 'Wczytaj przykład',
+    clear: 'Wyczyść wszystko',
+    clearText: 'Znikną cała ekipa, drużyny i wyniki.',
+    clearConfirm: 'Tak, wyczyść',
   },
   teams: {
     emptyTitle: 'Najpierw ekipa',
@@ -87,7 +91,42 @@ export const pl = {
     winner: (team: string) => `Wygrywa ${team}!`,
     next: 'Następny mecz',
     finish: 'Zobacz tabelę',
+    keepScreenOn: 'Ta przeglądarka nie zatrzyma wygaszania ekranu. Wydłuż czas blokady w ustawieniach telefonu.',
   },
+  install: {
+    title: 'Miej to pod ręką na hali',
+    text: 'Zainstalowana aplikacja otwiera się z ekranu telefonu i działa bez zasięgu.',
+    manualText:
+      'W Safari wybierz „Udostępnij”, a potem „Do ekranu początkowego”. Najpierw skopiuj listę, bo zainstalowana aplikacja zaczyna pusta.',
+    install: 'Zainstaluj',
+    dismiss: 'Nie teraz',
+  },
+  update: { available: 'Jest nowa wersja.', reload: 'Odśwież' },
+  desktop: {
+    title: 'Najlepiej działa w kieszeni',
+    text: 'Zeskanuj kod telefonem i zabierz aplikację na halę. Możesz też klikać tutaj.',
+    qrCode: (appName: string) => `Kod QR z adresem: ${appName}`,
+  },
+  demoNames: [
+    'Ania',
+    'Bartek',
+    'Celina',
+    'Darek',
+    'Ewa',
+    'Filip',
+    'Gosia',
+    'Hubert',
+    'Iga',
+    'Janek',
+    'Kasia',
+    'Leon',
+    'Marek',
+    'Natalia',
+    'Ola',
+    'Piotr',
+    'Rafał',
+    'Zosia',
+  ],
 }
 
 export type Messages = typeof pl

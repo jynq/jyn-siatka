@@ -2,6 +2,7 @@ import { Icon } from '../components/Icon'
 import { scoreMatch, type Match, type Side } from '../domain/match'
 import { TEAM_LETTERS } from '../domain/teams'
 import { matchPath, screenPath } from '../hooks/useRoute'
+import { isWakeLockSupported, useWakeLock } from '../hooks/useWakeLock'
 import { useMessages } from '../store/preferences'
 import { useTournament } from '../store/tournament'
 import controls from '../styles/controls.module.scss'
@@ -12,6 +13,7 @@ const SIDES: Side[] = ['home', 'away']
 export function Scoreboard({ match }: { match: Match }) {
   const { scoreboard: text, teams: teamText } = useMessages()
   const { format, matches, setFirstServer, addPoint, undoPoint } = useTournament()
+  useWakeLock()
   const { finishedSets, currentSet, setsWon, server, winner } = scoreMatch(match, format)
   const teamName = (side: Side) => teamText.team(TEAM_LETTERS[match[side]])
   const visibleSet = winner ? finishedSets[finishedSets.length - 1] : currentSet
@@ -65,6 +67,7 @@ export function Scoreboard({ match }: { match: Match }) {
         )}
       </div>
 
+      {!match.firstServer && !isWakeLockSupported() && <p className={controls.hint}>{text.keepScreenOn}</p>}
       {winner && (
         <a href={nextMatch ? matchPath(nextMatch.id) : screenPath('matches')} className={controls.primary}>
           {nextMatch ? text.next : text.finish}
