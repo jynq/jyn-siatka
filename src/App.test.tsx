@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { App } from './App'
-import { SCREENS } from './hooks/useScreen'
+import { SCREENS } from './hooks/useRoute'
 import { LANGUAGES, messagesByLanguage } from './i18n'
 import { usePreferences } from './store/preferences'
 

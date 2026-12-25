@@ -5,8 +5,9 @@ import { App } from '../App'
 import { messagesByLanguage } from '../i18n'
 import { useCrew } from '../store/crew'
 import { usePreferences } from '../store/preferences'
+import { useTournament } from '../store/tournament'
 
-const { crew, teams, screens } = messagesByLanguage.pl
+const { crew, teams, matches, scoreboard, screens } = messagesByLanguage.pl
 
 const button = (name: string) => screen.getByRole('button', { name })
 
@@ -27,6 +28,7 @@ beforeEach(() => {
   window.location.hash = ''
   usePreferences.setState({ language: 'pl', theme: null })
   useCrew.setState({ players: [], teams: [], teamCount: 2 })
+  useTournament.setState({ matches: [], format: 'setTo25', roundCount: 1 })
   render(<App />)
 })
 
@@ -89,5 +91,55 @@ describe('teams', () => {
 
     useCrew.getState().addPlayer({ name: 'Ewa', level: 8 })
     expect(await screen.findByText(teams.outdated)).toBeInTheDocument()
+  })
+})
+
+describe('matches', () => {
+  const openMatches = async () => {
+    await pasteRoster('Ania 10\nBartek 6\nCelina 5\nDarek 1')
+    await openTeams()
+    await userEvent.click(button(teams.draw))
+    await userEvent.click(screen.getByRole('link', { name: teams.next }))
+    await userEvent.click(await screen.findByRole('radio', { name: matches.formats.setTo15 }))
+    await userEvent.click(button(matches.create(1)))
+  }
+
+  const addPointTo = (team: string, points: number) =>
+    fireEvent.click(button(scoreboard.addPoint(teams.team(team), points)))
+
+  it('scores a match, undoes a point and updates the standings', async () => {
+    await openMatches()
+    await userEvent.click(screen.getByRole('link', { name: /czeka/ }))
+    await userEvent.click(await screen.findByRole('button', { name: teams.team('A') }))
+
+    addPointTo('B', 0)
+    expect(button(scoreboard.addPoint(teams.team('B'), 1))).toHaveTextContent(scoreboard.serve)
+    await userEvent.click(button(scoreboard.undo))
+    expect(button(scoreboard.addPoint(teams.team('A'), 0))).toHaveTextContent(scoreboard.serve)
+
+    for (let points = 0; points < 15; points++) addPointTo('B', points)
+    expect(screen.getByText(scoreboard.winner(teams.team('B')))).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('link', { name: scoreboard.finish }))
+    const [, firstRow] = within(await screen.findByRole('table')).getAllByRole('row')
+    expect(firstRow).toHaveTextContent('B1115:0+15')
+  })
+
+  it('locks teams after the first point but lets latecomers in', async () => {
+    await openMatches()
+    useTournament.getState().addPoint('1', 'home')
+    useCrew.getState().addPlayer({ name: 'Ewa', level: 8 })
+    await openTeams()
+    expect(screen.queryByRole('button', { name: teams.drawAgain })).toBeNull()
+    const latecomer = within(screen.getByRole('group', { name: teams.assign('Ewa') }))
+    await userEvent.click(latecomer.getByRole('button', { name: teams.team('B') }))
+    expect(within(screen.getByRole('region', { name: teams.team('B') })).getByText('Ewa')).toBeInTheDocument()
+  })
+
+  it('starts a new tournament after confirmation', async () => {
+    await openMatches()
+    await userEvent.click(button(matches.restart))
+    await userEvent.click(button(matches.restartConfirm))
+    expect(button(matches.create(1))).toBeInTheDocument()
   })
 })
