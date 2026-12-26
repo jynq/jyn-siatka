@@ -11,6 +11,8 @@ describe('parseRoster', () => {
     ['1. Celina: 3', 'Celina', 3],
     ['10) Darek - 4', 'Darek', 4],
     ['- Ewa (8/10)', 'Ewa', 8],
+    ['Filip — 6', 'Filip', 6],
+    ['— Gosia 9', 'Gosia', 9],
     ['Jan Nowak', 'Jan Nowak', null],
     ['Łukasz F. 12', 'Łukasz F. 12', null],
     ['  Anna-Maria   Żak   6 ', 'Anna-Maria Żak', 6],

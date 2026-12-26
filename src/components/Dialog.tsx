@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useMessages } from '../store/preferences'
 import styles from './Dialog.module.scss'
 import { Icon } from './Icon'
@@ -8,9 +8,10 @@ type DialogProps = { title: string; onClose: () => void; children: ReactNode }
 export function Dialog({ title, onClose, children }: DialogProps) {
   const messages = useMessages()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const isBackdropPressed = useRef(false)
   const titleId = useId()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current
     dialog?.showModal()
     return () => dialog?.close()
@@ -25,8 +26,11 @@ export function Dialog({ title, onClose, children }: DialogProps) {
         event.preventDefault()
         onClose()
       }}
+      onPointerDown={(event) => {
+        isBackdropPressed.current = event.target === event.currentTarget
+      }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose()
+        if (isBackdropPressed.current && event.target === event.currentTarget) onClose()
       }}
     >
       <div className={styles.content}>
