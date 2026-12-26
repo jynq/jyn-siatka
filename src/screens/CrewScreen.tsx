@@ -18,6 +18,7 @@ export function CrewScreen() {
   const [isPasting, setIsPasting] = useState(false)
   const [isClearing, setIsClearing] = useState(false)
   const [notice, setNotice] = useState('')
+  const [hasCopyFailed, setHasCopyFailed] = useState(false)
   const editedPlayer = players.find((player) => player.id === editedId)
 
   const openDemo = () => {
@@ -29,8 +30,10 @@ export function CrewScreen() {
     try {
       await navigator.clipboard.writeText(formatRoster(players))
       setNotice(crew.copied)
+      setHasCopyFailed(false)
     } catch {
       setNotice(crew.copyFailed)
+      setHasCopyFailed(true)
     }
   }
 
@@ -48,7 +51,7 @@ export function CrewScreen() {
           </button>
         )}
       </div>
-      <p role="status" className={styles.notice}>
+      <p role="status" className={hasCopyFailed ? controls.error : styles.notice}>
         {notice}
       </p>
 
@@ -104,6 +107,7 @@ export function CrewScreen() {
             onClick={() => {
               clearEverything()
               setNotice('')
+              setHasCopyFailed(false)
               setIsClearing(false)
             }}
           >
@@ -114,7 +118,10 @@ export function CrewScreen() {
       {isPasting && (
         <PasteDialog
           onClose={() => setIsPasting(false)}
-          onImported={(added, updated) => setNotice(crew.pasted(added, updated))}
+          onImported={(added, updated) => {
+            setNotice(crew.pasted(added, updated))
+            setHasCopyFailed(false)
+          }}
         />
       )}
       {editedPlayer && (

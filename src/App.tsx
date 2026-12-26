@@ -5,6 +5,7 @@ import { Header } from './components/Header'
 import { TabBar } from './components/TabBar'
 import { UpdateNotice } from './components/UpdateNotice'
 import { useRoute, type Screen } from './hooks/useRoute'
+import { useApplyTheme } from './hooks/useTheme'
 import { CrewScreen } from './screens/CrewScreen'
 import { MatchesScreen } from './screens/MatchesScreen'
 import { Scoreboard } from './screens/Scoreboard'
@@ -25,10 +26,12 @@ export function App() {
   const language = usePreferences((state) => state.language)
   const { name } = messages.screens[screen]
   const ActiveScreen = SCREEN_COMPONENTS[screen]
+  useApplyTheme()
 
   useEffect(() => {
     document.documentElement.lang = language
     document.querySelector('link[rel="manifest"]')?.setAttribute('href', `./manifest.${language}.webmanifest`)
+    document.querySelector('meta[name="description"]')?.setAttribute('content', messages.description)
     document.title = `${name} · ${messages.appName}`
   }, [language, name, messages])
 

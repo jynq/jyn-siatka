@@ -56,6 +56,11 @@ export function MatchesScreen() {
   const { matches, format, clearMatches } = useTournament()
   const [isRestarting, setIsRestarting] = useState(false)
 
+  const restart = () => {
+    clearMatches()
+    setIsRestarting(false)
+  }
+
   if (teamCount === 0) {
     return (
       <section className={controls.panel}>
@@ -137,7 +142,7 @@ export function MatchesScreen() {
       {isRestarting && (
         <Dialog title={text.restart} onClose={() => setIsRestarting(false)}>
           <p>{text.restartText}</p>
-          <button type="button" className={controls.danger} onClick={clearMatches}>
+          <button type="button" className={controls.danger} onClick={restart}>
             {text.restartConfirm}
           </button>
         </Dialog>
