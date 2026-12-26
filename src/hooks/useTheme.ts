@@ -17,10 +17,14 @@ export function useTheme() {
   const prefersDark = useSyncExternalStore(subscribe, () => darkScheme().matches)
   const theme: Theme = chosenTheme ?? (prefersDark ? 'dark' : 'light')
 
+  return { theme, toggleTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark') }
+}
+
+export function useApplyTheme() {
+  const { theme } = useTheme()
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme])
   }, [theme])
-
-  return { theme, toggleTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark') }
 }

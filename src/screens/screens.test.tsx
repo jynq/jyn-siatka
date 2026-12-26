@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { App } from '../App'
@@ -125,6 +125,14 @@ describe('matches', () => {
     expect(firstRow).toHaveTextContent('B1115:0+15')
   })
 
+  it('applies theme changes while a match is open', async () => {
+    await openMatches()
+    await userEvent.click(screen.getByRole('link', { name: /czeka/ }))
+    await screen.findByRole('button', { name: teams.team('A') })
+    act(() => usePreferences.setState({ theme: 'dark' }))
+    expect(document.documentElement.dataset.theme).toBe('dark')
+  })
+
   it('locks teams after the first point but lets latecomers in', async () => {
     await openMatches()
     useTournament.getState().addPoint('1', 'home')
@@ -150,6 +158,8 @@ describe('matches', () => {
     await openMatches()
     await userEvent.click(button(matches.restart))
     await userEvent.click(button(matches.restartConfirm))
-    expect(button(matches.create(1))).toBeInTheDocument()
+    await userEvent.click(button(matches.create(1)))
+    expect(screen.getByRole('table')).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
 })

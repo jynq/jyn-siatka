@@ -24,6 +24,14 @@ describe('App', () => {
     }
   })
 
+  it.each(LANGUAGES)('links the logo to the portfolio (%s)', (language) => {
+    usePreferences.setState({ language })
+    render(<App />)
+    const logo = screen.getByRole('link', { name: messagesByLanguage[language].portfolio })
+    expect(logo).toHaveAttribute('href', 'https://jyn.com.pl')
+    expect(logo).toHaveTextContent('<JYN/>')
+  })
+
   it('switches and remembers the language', async () => {
     render(<App />)
     await userEvent.click(screen.getByRole('button', { name: 'EN' }))

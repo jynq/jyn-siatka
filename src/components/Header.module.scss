@@ -8,9 +8,14 @@
 .name {
   flex: 1;
   min-width: 0;
+  margin-left: 8px;
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.2;
+
+  @media (max-width: 359px) {
+    font-size: 0.8125rem;
+  }
 }
 
 .languages {
