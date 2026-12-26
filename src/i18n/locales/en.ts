@@ -2,6 +2,8 @@ import type { Messages } from './pl'
 
 export const en: Messages = {
   appName: 'Volleyball Organizer',
+  description: 'Draws balanced teams, schedules matches and keeps score.',
+  portfolio: 'JYN – go to the portfolio',
   navigation: 'Main navigation',
   language: 'Language',
   switchToLight: 'Switch to light theme',

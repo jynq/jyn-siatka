@@ -3,6 +3,7 @@ import { LANGUAGES } from '../i18n'
 import { useMessages, usePreferences } from '../store/preferences'
 import styles from './Header.module.scss'
 import { Icon } from './Icon'
+import { Logo } from './Logo'
 
 export function Header() {
   const messages = useMessages()
@@ -12,6 +13,7 @@ export function Header() {
 
   return (
     <header className={styles.header}>
+      <Logo />
       <span className={styles.name}>{messages.appName}</span>
       <div className={styles.languages} role="group" aria-label={messages.language}>
         {LANGUAGES.map((language) => (

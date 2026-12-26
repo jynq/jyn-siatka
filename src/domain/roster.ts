@@ -2,8 +2,8 @@ import { DEFAULT_LEVEL, MAX_NAME_LENGTH, type Player } from './player'
 
 export type RosterEntry = { name: string; level: number | null }
 
-const LIST_MARKER = /^\s*(?:\d+[.)]|[-*•])\s*/
-const TRAILING_LEVEL = /[\s,;:(–-]+(10|[1-9])(?:\s*\/\s*10)?\)?\s*$/
+const LIST_MARKER = /^\s*(?:\d+[.)]|[-–—*•])\s*/
+const TRAILING_LEVEL = /[\s,;:(–—-]+(10|[1-9])(?:\s*\/\s*10)?\)?\s*$/
 const LETTER = /\p{L}/u
 
 export const cleanName = (name: string) => name.trim().replace(/\s+/g, ' ').slice(0, MAX_NAME_LENGTH).trim()
