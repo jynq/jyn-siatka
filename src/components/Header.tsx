@@ -33,9 +33,9 @@ export function Header() {
         type="button"
         className={styles.button}
         aria-label={theme === 'dark' ? messages.switchToLight : messages.switchToDark}
-        onClick={toggleTheme}
+        onClick={(event) => toggleTheme(event.currentTarget)}
       >
-        <Icon name={theme === 'dark' ? 'light' : 'dark'} />
+        <Icon name={theme === 'dark' ? 'light' : 'dark'} size={20} />
       </button>
     </header>
   )

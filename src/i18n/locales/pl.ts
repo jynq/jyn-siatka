@@ -2,6 +2,7 @@ export const pl = {
   appName: 'Siatkarski organizer',
   description: 'Losuje równe drużyny, układa mecze i liczy punkty.',
   portfolio: 'JYN – przejdź do portfolio',
+  rights: 'Wszelkie prawa zastrzeżone.',
   navigation: 'Główna nawigacja',
   language: 'Język',
   switchToLight: 'Włącz jasny motyw',

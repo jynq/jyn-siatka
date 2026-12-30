@@ -4,6 +4,7 @@ export const en: Messages = {
   appName: 'Volleyball Organizer',
   description: 'Draws balanced teams, schedules matches and keeps score.',
   portfolio: 'JYN – go to the portfolio',
+  rights: 'All rights reserved.',
   navigation: 'Main navigation',
   language: 'Language',
   switchToLight: 'Switch to light theme',

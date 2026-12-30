@@ -53,3 +53,9 @@ button {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
