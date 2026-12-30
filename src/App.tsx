@@ -1,4 +1,5 @@
 import { useEffect, type ComponentType } from 'react'
+import { version } from '../package.json'
 import styles from './App.module.scss'
 import { DesktopPanel } from './components/DesktopPanel'
 import { Header } from './components/Header'
@@ -13,6 +14,7 @@ import { TeamsScreen } from './screens/TeamsScreen'
 import { useMessages, usePreferences } from './store/preferences'
 import { useTournament } from './store/tournament'
 
+const YEAR = new Date().getFullYear()
 const SCREEN_COMPONENTS: Record<Screen, ComponentType> = {
   crew: CrewScreen,
   teams: TeamsScreen,
@@ -52,6 +54,9 @@ export function App() {
               <h1>{name}</h1>
               <ActiveScreen />
             </main>
+            <footer className={styles.rights}>
+              © {YEAR} Łukasz Filip Jyn. {messages.rights} v{version}
+            </footer>
             <TabBar activeScreen={screen} />
           </>
         )}

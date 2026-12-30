@@ -28,7 +28,7 @@ describe('App', () => {
     usePreferences.setState({ language })
     render(<App />)
     const logo = screen.getByRole('link', { name: messagesByLanguage[language].portfolio })
-    expect(logo).toHaveAttribute('href', 'https://jyn.com.pl')
+    expect(logo).toHaveAttribute('href', 'https://jyn.com.pl/')
     expect(logo).toHaveTextContent('<JYN/>')
   })
 

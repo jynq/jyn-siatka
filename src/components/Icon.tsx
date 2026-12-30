@@ -12,11 +12,11 @@ const PATHS: Record<Screen | Theme | 'close' | 'back', string> = {
   dark: 'M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z',
 }
 
-export function Icon({ name }: { name: keyof typeof PATHS }) {
+export function Icon({ name, size = 22 }: { name: keyof typeof PATHS; size?: number }) {
   return (
     <svg
-      width="22"
-      height="22"
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
